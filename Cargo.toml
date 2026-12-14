@@ -15,7 +15,7 @@ autobenches = false # our benchmarks are not runnable on their own either way
 rust-version = "1.95"
 
 [workspace.package]
-version = "0.63.0-dev"
+version = "0.65.0-dev"
 
 [[bin]]
 name = "vector"
@@ -202,6 +202,7 @@ futures = { version = "0.3.32", default-features = false, features = ["std"] }
 futures-util = { version = "0.3.29", default-features = false }
 glob = { version = "0.3.3", default-features = false }
 hickory-proto = { version = "0.26.1", default-features = false, features = ["dnssec-ring"] }
+http = { version = "1.0", default-features = false, features = ["std"] }
 indexmap = { version = "2.11.0", default-features = false, features = ["serde", "std"] }
 indoc = { version = "2.0.7" }
 inventory = { version = "0.3" }
@@ -231,12 +232,11 @@ reqwest = { version = "0.13", default-features = false, features = ["json", "nat
 # The crypto provider is selected by the `tls-ring` and `tls-aws-lc` features.
 rustls = { version = "0.23", default-features = false, features = ["logging", "std", "tls12"] }
 semver = { version = "1.0.28", default-features = false, features = ["serde", "std"] }
-serde = { version = "1.0.219", default-features = false, features = ["alloc", "derive", "rc"] }
-serde_json = { version = "1.0.150", default-features = false, features = ["preserve_order", "raw_value", "std"] }
+serde = { version = "1.0.230", default-features = false, features = ["alloc", "derive", "rc"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["preserve_order", "raw_value", "std"] }
 serde_path_to_error = "0.1.14"
 serde_with = { version = "3.21.0", default-features = false, features = ["std", "macros", "chrono_0_4"] }
 serde_yaml = { version = "0.9.34", default-features = false }
-simdutf8 = { version = "0.1.5", default-features = false }
 snafu = { version = "0.9.0", default-features = false, features = ["futures", "std"] }
 socket2 = { version = "0.6.3", default-features = false }
 tempfile = "3.27.0"
@@ -257,7 +257,6 @@ tracing = { version = "0.1.44", default-features = false }
 tracing-subscriber = { version = "0.3.22", default-features = false, features = ["fmt"] }
 url = { version = "2.5.4", default-features = false, features = ["serde"] }
 uuid = { version = "1.22.0", features = ["v4", "v7", "serde", "fast-rng"] }
-vector-buffers = { path = "lib/vector-buffers" }
 vector-config = { path = "lib/vector-config" }
 vector-config-common = { path = "lib/vector-config-common" }
 vector-config-macros = { path = "lib/vector-config-macros" }
@@ -265,8 +264,8 @@ vector-common-macros = { path = "lib/vector-common-macros" }
 vector-lib = { path = "lib/vector-lib", default-features = false }
 vector-vrl-category = { path = "lib/vector-vrl/category" }
 vector-vrl-functions = { path = "lib/vector-vrl/functions", default-features = false }
-vrl = { git = "https://github.com/notpeter/vrl.git", rev = "426d2f26b0d6d5644b9e8d3fc2640ceac06f2a8c", default-features = false, features = ["arbitrary", "cli", "test", "test_framework", "stdlib-base"] }
-zstd = { version = "0.13.0", default-features = false }
+vrl = { git = "https://github.com/notpeter/vrl.git", rev = "96fc3a986c681c6040c9e4f2d1a9fc353a34cfe3", default-features = false, features = ["arbitrary", "cli", "test", "test_framework", "stdlib-base"] }
+zstd = { version = "0.14.3", default-features = false }
 mock_instant = { version = "0.6" }
 serial_test = { version = "4.0" }
 similar-asserts = "2.0.0"
@@ -309,7 +308,7 @@ tokio = { workspace = true, features = ["full"] }
 tokio-openssl = { version = "0.6.5", default-features = false }
 tokio-stream = { workspace = true, features = ["net", "sync", "time"] }
 tokio-util = { version = "0.7", default-features = false, features = ["io", "time"] }
-console-subscriber = { version = "0.4.1", default-features = false, optional = true }
+console-subscriber = { version = "0.5.0", default-features = false, optional = true }
 
 # Tracing
 tracing.workspace = true
@@ -325,7 +324,7 @@ metrics-tracing-context.workspace = true
 aws-runtime = { version = "1.10.2", optional = true }
 aws-config = { workspace = true, features = ["credentials-process", "sso"], optional = true }
 aws-credential-types = { version = "1.3.1", default-features = false, features = ["hardcoded-credentials"], optional = true }
-aws-sdk-cloudwatch = { version = "1.140.0", default-features = false, features = ["behavior-version-latest", "rt-tokio"], optional = true }
+aws-sdk-cloudwatch = { version = "1.144.0", default-features = false, features = ["behavior-version-latest", "rt-tokio"], optional = true }
 aws-sdk-cloudwatchlogs = { version = "1.162.0", default-features = false, features = ["behavior-version-latest", "rt-tokio"], optional = true }
 aws-sdk-firehose = { version = "1.128.0", default-features = false, features = ["behavior-version-latest", "rt-tokio"], optional = true }
 aws-sdk-kinesis = { version = "1.130.0", default-features = false, features = ["behavior-version-latest", "rt-tokio"], optional = true }
@@ -396,6 +395,7 @@ databricks-zerobus-ingest-sdk = { version = "3.2.0", optional = true, features =
 # GCP
 goauth = { version = "0.16.0", optional = true }
 smpl_jwt = { version = "0.8.0", default-features = false, optional = true }
+google-cloud-auth = { version = "1.19.0", default-features = false, optional = true }
 
 # AMQP
 lapin = { version = "4.3.0", default-features = false, features = ["tokio", "native-tls"], optional = true }
@@ -412,8 +412,8 @@ greptimedb-ingester = { version = "0.19.1", default-features = false, features =
 # External libs
 arc-swap = { workspace = true, default-features = false }
 async-compression = { workspace = true, features = ["zstd"], optional = true }
-arrow = { version = "60.1.0", default-features = false, features = ["ipc"], optional = true }
-parquet = { version = "60.1.0", default-features = false, features = [
+arrow = { version = "60.2.0", default-features = false, features = ["ipc"], optional = true }
+parquet = { version = "60.2.0", default-features = false, features = [
   "arrow",
   "snap",
   "zstd",
@@ -451,7 +451,7 @@ hash_hasher = { version = "2.0.4", default-features = false }
 hashbrown = { version = "0.14.5", default-features = false, optional = true, features = ["ahash"] }
 headers = { version = "0.4.1", default-features = false }
 hostname = { version = "0.4.0", default-features = false }
-http = { version = "1.0", default-features = false, features = ["std"] }
+http.workspace = true
 http-serde = "2"
 http-body = { version = "1", default-features = false }
 http-body-util = { version = "0.1", default-features = false }
@@ -462,11 +462,11 @@ inventory = { version = "0.3.20", default-features = false }
 ipnet = { version = "2", default-features = false, optional = true, features = ["serde", "std"] }
 itertools.workspace = true
 k8s-openapi = { version = "0.28.0", default-features = false, features = ["v1_32"], optional = true }
-kube = { version = "4.2.0", default-features = false, features = ["client", "openssl-tls", "runtime"], optional = true }
+kube = { version = "4.2.1", default-features = false, features = ["client", "openssl-tls", "runtime"], optional = true }
 listenfd = { version = "1.0.2", default-features = false, optional = true }
 libc.workspace = true
 lru = { version = "0.18.2", default-features = false }
-maxminddb = { version = "0.27.0", default-features = false, optional = true, features = ["simdutf8"] }
+maxminddb = { version = "0.28.1", default-features = false, optional = true, features = ["simdutf8"] }
 md-5 = { version = "0.10", default-features = false, optional = true }
 mongodb = { version = "3.7.0", default-features = false, optional = true, features = ["compat-3-0-0", "dns-resolver", "rustls-tls"] }
 async-nats = { version = "0.49.0", default-features = false, optional = true, features = ["ring", "websockets", "jetstream", "nkeys"] }
@@ -505,6 +505,7 @@ tonic = { workspace = true, optional = true }
 tonic-prost = { workspace = true, optional = true }
 tonic-health = { workspace = true, optional = true }
 tonic-reflection = { workspace = true, optional = true }
+tonic-types = { version = "0.14.5", default-features = false, optional = true }
 thread_local = { version = "1.1.9", default-features = false, optional = true }
 typetag = { version = "0.2.20", default-features = false }
 url.workspace = true
@@ -517,7 +518,7 @@ heim = { git = "https://github.com/notpeter/heim.git", rev = "1f439bcac8188fd9d5
 
 # make sure to update the external docs when the Lua version changes
 mlua = { workspace = true, features = ["macros"], optional = true }
-sysinfo = "0.37.2"
+sysinfo = "0.38.4"
 
 [target.'cfg(windows)'.dependencies]
 windows-service = "0.8.0"
@@ -540,6 +541,7 @@ antithesis-instrumentation = { workspace = true, optional = true }
 [build-dependencies]
 prost-build = { workspace = true, optional = true }
 tonic-prost-build = { workspace = true, optional = true }
+winresource = { version = "0.1.34", default-features = false }
 # update 'openssl_version' in website/config.toml whenever <major.minor> version changes
 openssl-src = { version = "300", default-features = false, features = ["force-engine", "legacy"] }
 
@@ -552,6 +554,8 @@ criterion = { workspace = true, features = ["html_reports", "async_tokio"] }
 warp = { version = "0.4.3", default-features = false, features = ["server", "test"] }
 # `form` and `query` build requests in tests; production code does not use them.
 reqwest = { workspace = true, features = ["form", "query"] }
+# Raw HTTP/2 client so gRPC source tests can observe GOAWAY frames.
+h2 = { version = "0.4.11", default-features = false }
 itertools.workspace = true
 libc.workspace = true
 proptest.workspace = true
@@ -578,7 +582,7 @@ zstd = { workspace = true, features = ["zdict_builder"] }
 # The `heim` crates depend on `ntapi` 0.3.7 on Windows, but that version has an
 # unaligned access bug fixed in the following revision.
 ntapi = { git = "https://github.com/MSxDOS/ntapi.git", rev = "24fc1e47677fc9f6e38e5f154e6011dc9b270da6" }
-databricks-zerobus-ingest-sdk = { git = "https://github.com/notpeter/zerobus-sdk.git", rev = "9058096a1ba2c44781f089ad036631064e4b4727" }
+databricks-zerobus-ingest-sdk = { git = "https://github.com/notpeter/zerobus-sdk.git", rev = "852723d89a631270369b749f52f59863408d2b48" }
 rdkafka-sys = { git = "https://github.com/notpeter/rust-rdkafka.git", rev = "96567500c0dd8c12a5d49ec15368c7bc13c0f707" }
 tikv-jemallocator = { git = "https://github.com/notpeter/jemallocator.git", rev = "48baf450abc8199af0deff3ffc145d0c0a37aa02" }
 tikv-jemalloc-sys = { git = "https://github.com/notpeter/jemallocator.git", rev = "48baf450abc8199af0deff3ffc145d0c0a37aa02" }
@@ -712,7 +716,7 @@ aws-core = [
 # Anything that requires Protocol Buffers.
 protobuf-build = ["dep:tonic-prost-build", "dep:prost-build"]
 
-gcp = ["dep:base64", "dep:goauth", "dep:smpl_jwt"]
+gcp = ["dep:base64", "dep:goauth", "dep:google-cloud-auth", "dep:smpl_jwt"]
 
 # Enrichment Tables
 enrichment-tables = ["enrichment-tables-geoip", "enrichment-tables-mmdb", "enrichment-tables-memory"]
@@ -1027,7 +1031,7 @@ sinks-nats = ["dep:async-nats", "dep:nkeys"]
 sinks-new_relic_logs = ["sinks-http"]
 sinks-new_relic = []
 sinks-opensearch = ["sinks-elasticsearch"]
-sinks-opentelemetry = ["sinks-http", "codecs-opentelemetry"]
+sinks-opentelemetry = ["sinks-http", "codecs-opentelemetry", "dep:tonic", "dep:tonic-health", "dep:tonic-types", "dep:prost"]
 sinks-papertrail = ["dep:syslog"]
 sinks-prometheus = ["dep:base64", "dep:prost", "vector-lib/prometheus"]
 sinks-postgres = ["dep:sqlx"]
@@ -1150,7 +1154,7 @@ mongodb_metrics-integration-tests = ["sources-mongodb_metrics"]
 mqtt-integration-tests = ["sinks-mqtt", "sources-mqtt"]
 nats-integration-tests = ["sinks-nats", "sources-nats"]
 nginx-integration-tests = ["sources-nginx_metrics"]
-opentelemetry-integration-tests = ["sources-opentelemetry", "dep:prost"]
+opentelemetry-integration-tests = ["sources-opentelemetry", "sinks-opentelemetry", "dep:prost"]
 postgresql_metrics-integration-tests = ["sources-postgresql_metrics"]
 postgres_sink-integration-tests = ["sinks-postgres"]
 prometheus-integration-tests = ["sinks-prometheus", "sources-prometheus", "sinks-influxdb"]
