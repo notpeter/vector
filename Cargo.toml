@@ -212,7 +212,7 @@ libc = { version = "0.2", default-features = false, features = ["std"] }
 metrics = "0.24.2"
 metrics-tracing-context = { version = "0.18.1", default-features = false }
 metrics-util = { version = "0.20.4", default-features = false, features = ["registry"] }
-mlua = { version = "0.12.2", default-features = false, features = ["lua54", "send", "vendored"] }
+mlua = { version = "0.12.3", default-features = false, features = ["lua54", "send", "vendored"] }
 nom = { version = "8.0.0", default-features = false }
 ordered-float = { version = "5.3.0", default-features = false }
 pastey = { version = "0.2", default-features = false }
@@ -390,7 +390,7 @@ protobuf = { workspace = true, optional = true }
 prost-types = { workspace = true, optional = true }
 
 # Databricks Zerobus
-databricks-zerobus-ingest-sdk = { version = "3.1.1", optional = true, features = ["arrow-flight"] }
+databricks-zerobus-ingest-sdk = { version = "3.2.0", optional = true, features = ["arrow-flight"] }
 
 # GCP
 goauth = { version = "0.16.0", optional = true }
@@ -513,9 +513,8 @@ warp = { version = "0.4.3", default-features = false }
 zstd.workspace = true
 arr_macro = { version = "0.2.1" }
 
-# depending on fork for bumped nix dependency
-# https://github.com/heim-rs/heim/pull/360
-heim = { git = "https://github.com/vectordotdev/heim.git", branch = "update-deps", default-features = false, features = ["disk"] }
+# depending on fork for bumped nix dependency and illumos support
+heim = { git = "https://github.com/notpeter/heim.git", rev = "1f439bcac8188fd9d53854b1aba87568880fc82f", default-features = false, features = ["disk"] }
 
 # make sure to update the external docs when the Lua version changes
 mlua = { workspace = true, features = ["macros"], optional = true }
@@ -583,6 +582,10 @@ zstd = { workspace = true, features = ["zdict_builder"] }
 # The `heim` crates depend on `ntapi` 0.3.7 on Windows, but that version has an
 # unaligned access bug fixed in the following revision.
 ntapi = { git = "https://github.com/MSxDOS/ntapi.git", rev = "24fc1e47677fc9f6e38e5f154e6011dc9b270da6" }
+databricks-zerobus-ingest-sdk = { git = "https://github.com/notpeter/zerobus-sdk.git", rev = "852723d89a631270369b749f52f59863408d2b48" }
+rdkafka-sys = { git = "https://github.com/notpeter/rust-rdkafka.git", rev = "96567500c0dd8c12a5d49ec15368c7bc13c0f707" }
+tikv-jemallocator = { git = "https://github.com/notpeter/jemallocator.git", rev = "48baf450abc8199af0deff3ffc145d0c0a37aa02" }
+tikv-jemalloc-sys = { git = "https://github.com/notpeter/jemallocator.git", rev = "48baf450abc8199af0deff3ffc145d0c0a37aa02" }
 
 [features]
 # Default features for *-unknown-linux-gnu and *-apple-darwin.
@@ -653,6 +656,7 @@ target-arm-unknown-linux-gnueabi =      ["target-base", "tikv-jemallocator"]
 target-arm-unknown-linux-musleabi =     ["target-base"]
 target-x86_64-unknown-linux-gnu =       ["target-base", "tikv-jemallocator", "vendored"]
 target-x86_64-unknown-linux-musl =      ["target-base", "tikv-jemallocator"]
+target-x86_64-unknown-illumos =         ["target-base", "tikv-jemallocator"]
 # Apple targets opt into `gssapi` (dynamic linkage to system libsasl2 + Apple's
 # GSS framework). The `gssapi-vendored` path does not currently link on
 # macOS arm64 (unresolved gss_* symbols).
