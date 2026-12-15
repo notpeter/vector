@@ -3,6 +3,10 @@ name: Illumos
 on:
   push:
   workflow_call:
+    outputs:
+      release_version:
+        description: Vector version from the Cargo workspace
+        value: ${{ jobs.build.outputs.release_version }}
 
 permissions:
   contents: read
@@ -17,14 +21,31 @@ jobs:
     if: github.repository == 'notpeter/vector'
     runs-on: ubuntu-latest
     timeout-minutes: 360
+    outputs:
+      release_version: ${{ steps.version.outputs.release_version }}
     steps:
       - name: Checkout Vector
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
 
+      - name: Read Vector workspace version
+        id: version
+        shell: python
+        run: |
+          import os
+          import tomllib
+
+          with open("Cargo.toml", "rb") as manifest:
+              version = tomllib.load(manifest)["workspace"]["package"]["version"]
+          with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+              print(f"release_version={version}", file=output)
+
       - name: Build and package on OmniOS
         uses: vmactions/omnios-vm@v1
+        env:
+          VECTOR_VERSION: ${{ steps.version.outputs.release_version }}
         with:
           release: r151054-build
+          envs: VECTOR_VERSION
           mem: 12288
           sync: rsync
           copyback: true
@@ -85,7 +106,6 @@ jobs:
 
             TARGET=x86_64-unknown-illumos \
               NATIVE_BUILD=true \
-              VECTOR_VERSION="illumos-$GITHUB_SHA" \
               bash scripts/package-archive.sh
 
             rm -rf illumos-artifacts
